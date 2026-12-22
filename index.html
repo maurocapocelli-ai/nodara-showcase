@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodara research showcase</title>
+<meta name="claude:search" content="A one-page showcase of Nodara, a web-based process engineering workbench where one engineering graph drives the flowsheet, a live simulation, the P&amp;ID and a 3D plant. It shows screenshots of the working prototype, its trial modes for teaching, start-up and revamping, how it is verified, an honest comparison with commercial simulators and plant-as-code projects, the research questions and the roadmap. Deep blue page with light-blue and pink accents, like a research project landing page or grant showcase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071a2e;--ink:#ffffff;--soft:#c9dcef;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--sky)}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.deep{background:var(--deep)}
+.sky{background:var(--sky);color:#0a2540}
+.sky a{color:#0a2540}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;padding:12px max(5vw,16px);overflow-x:auto}
+nav b{font-weight:700;font-size:19px;margin-right:auto;display:flex;align-items:center;gap:10px;flex:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+h1{font-weight:300;font-size:clamp(34px,4vw,52px);line-height:1.05;margin:0 0 20px;letter-spacing:-.01em}
+h2{font-weight:300;font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin:0 0 18px}
+h3{font-size:19px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--soft)}
+.sky .lead{color:#16385a}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.figs{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:28px}
+.figs div{display:flex;flex-direction:column}
+.figs strong{font-weight:300;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--sky)}
+.figs span{font-size:15px;color:var(--soft);max-width:16ch}
+.shot{border-radius:10px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);background:#0d1b2a}
+.cap{font-size:14px;color:var(--soft);margin-top:10px}
+.note{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:inline-block;margin-bottom:22px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px;margin-top:28px}
+.pains div{border-top:2px solid #0a2540;padding-top:14px}
+.pains p{font-size:16px}
+.hub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.gal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px}
+.gal figure{margin:0;grid-column:span 3}
+.gal figure.w{grid-column:span 6}
+.gal figcaption{font-size:15px;color:var(--soft);margin-top:10px}
+.gal figcaption b{color:var(--ink);font-weight:600}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px;margin:6px 0 34px}
+.modes div{border-top:2px solid var(--pink);padding-top:12px}
+.modes p{font-size:16px;color:var(--soft);margin:0}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 36px;margin-top:26px}
+.checks div{padding:16px 0;border-top:1px solid var(--line)}
+.checks strong{display:block;font-weight:300;font-size:40px;line-height:1;color:var(--sky);margin-bottom:6px}
+.checks p{font-size:16px;color:var(--soft);margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:24px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-top:1px solid rgba(10,37,64,.22)}
+thead th{font-size:15px;border-top:0;padding-bottom:10px}
+tbody th{font-weight:600;width:13em}
+td.us{background:rgba(255,255,255,.45);font-weight:600}
+thead th.us{background:#0a2540;color:#fff;border-radius:8px 8px 0 0}
+.gives{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+.gives div{border-top:2px solid #0a2540;padding-top:12px}
+.gives p{font-size:16px}
+.qs{display:grid;gap:0;margin-top:20px}
+.q{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.q h3{font-size:22px;font-weight:600}
+.q p{font-size:16px;margin:0 0 8px;color:var(--soft)}
+.road{margin-top:26px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px;align-items:center}
+.row .lab{font-size:16px}
+.bar{height:34px;background:rgba(143,211,255,.12);border-radius:6px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:6px}
+.bar em{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:14px;color:#0a2540;font-weight:600;white-space:nowrap}
+.bar.next i{background:var(--pink)}.bar.next em{color:#fff}
+.trl{display:flex;gap:6px;margin:18px 0 8px;flex-wrap:wrap}
+.trl span{flex:1 1 40px;text-align:center;padding:10px 0;border-radius:6px;background:rgba(143,211,255,.1);color:var(--soft);font-size:14px}
+.trl span.on{background:var(--sky);color:#0a2540;font-weight:700}
+.trl span.goal{background:var(--pink);color:#fff;font-weight:700}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px;margin-top:24px}
+.person{display:flex;gap:20px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:22px}
+.avatar{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:28px;background:linear-gradient(160deg,#FFC35C,#EC6A2C);color:#0b1424;object-fit:cover}
+.person h3{margin:2px 0 6px}
+.person p{margin:0 0 6px;color:var(--soft);font-size:16px}
+.person .role{text-transform:uppercase;letter-spacing:.06em;font-size:12px;font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px!important}
+.links a{font-weight:600}
+.note{color:var(--soft);margin-top:20px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;margin-top:20px}
+.team div{border:1px dashed var(--line);border-radius:10px;padding:20px}
+.team p{color:var(--soft);font-size:16px;margin:0}
+.blank{display:inline-block;min-width:12em;border-bottom:1px solid var(--soft);color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+footer p{max-width:none}
+@media(max-width:860px){.hero,.hub,.two,.gives{grid-template-columns:minmax(0,1fr)}.gal figure{grid-column:span 6}.q{grid-template-columns:minmax(0,1fr);gap:6px}.row{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){table{font-size:14px}thead{display:none}tr{display:grid;padding-block:10px;border-top:1px solid rgba(10,37,64,.3)}th,td{border:0;padding:4px 0}tbody th{width:auto}td::before{content:attr(data-l);display:block;font-size:13px;font-weight:600;opacity:.7}td.us{padding:8px;border-radius:6px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .8s}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b><img src="logo-dark.svg" alt="Nodara" height="40" style="height:40px;width:auto;display:block"></b>
+  <a href="#problem">Problem</a><a href="#approach">Approach</a><a href="#prototype">Prototype</a><a href="#evidence">Evidence</a><a href="#connect">Connects</a><a href="#research">Research</a><a href="#roadmap">Roadmap</a><a href="#team">Team</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>A process engineering workbench where the plant is one graph, calculated live</h1>
+    <p class="lead">Nodara is a web platform for chemical process engineering. Every unit, stream, instrument and design value lives once, in a graph with its provenance. You draw the flowsheet, change a value and see the plant recalculate; the P&amp;ID, the datasheets and the 3D layout follow from the same graph, so they cannot drift apart. An AI assistant can act on the plant only through rules it cannot bypass.</p>
+    <div class="figs">
+      <div><strong>12</strong><span>worked plants, from distillation to green ammonia</span></div>
+      <div><strong>4</strong><span>working modes: design, teaching, start-up, revamp</span></div>
+      <div><strong>510+</strong><span>automated tests run on every build</span></div>
+    </div>
+  </div>
+  <figure style="margin:0">
+    <div class="shot"><img src="pencil-3d.webp" alt="Nodara 3D view of an ethyl acetate plant drawn in a light pencil style: storage tanks, pump, heater, reactor on a steel structure, distillation column with condenser and reflux drum, connected by pipes on a pipe rack, with an equipment list marked calculated"></div>
+    <figcaption class="cap">Ethyl acetate plant in the 3D view: each item is placed from the flowsheet, sized from the solved streams and marked calculated; the piping check finds no pipe crossing a body.</figcaption>
+  </figure>
+</div></header>
+
+<section id="problem" class="band sky"><div class="wrap">
+  <h2>Process design is split across tools that do not share one truth</h2>
+  <p class="lead">A plant is simulated in one program, drawn in another, sized in spreadsheets and modelled in 3D in a fourth. Each hand-over re-enters data by hand, and the errors surface late, when they are expensive.</p>
+  <div class="pains">
+    <div><h3>Data entered many times</h3><p>Temperatures, pressures, line sizes and materials are copied between simulator, P&amp;ID, datasheets and 3D model.</p></div>
+    <div><h3>Inconsistencies found late</h3><p>A line rated below its design temperature, or a vessel without a relief valve, is often caught only at design review.</p></div>
+    <div><h3>Closed, costly simulators</h3><p>Commercial process simulators are powerful but closed: their unit models cannot be inspected, adapted or extended by the engineer.</p></div>
+    <div><h3>AI without structure</h3><p>Language models read drawings and documents, but with no structured, checked model of the plant their suggestions cannot be trusted.</p></div>
+  </div>
+</div></section>
+
+<section id="approach" class="band"><div class="wrap hub">
+  <div>
+    <h2>The graph is the source; every document is a view</h2>
+    <p>Nodara stores the plant as a persistent engineering graph: units, ports, streams, instruments, loops and design values, each with where it came from (assumed, calculated, validated) and an append-only history.</p>
+    <p>The flowsheet writes topology into it. The solver reads it and writes results back with the model and run that produced them. The P&amp;ID, the line list, the equipment datasheets and the 3D layout are generated from it. A coherence check reads every item through six facets: topology, conditions, dimensions, materials, design and safety.</p>
+    <p>An AI assistant works the same way: it proposes changes to the graph through typed tools, the solver runs each one, and nothing is applied before the engineer approves it.</p>
+  </div>
+  <svg viewBox="0 0 520 440" role="img" aria-label="Diagram: the engineering graph at the centre, connected to flowsheet, simulation, P&amp;ID, datasheets, 3D layout and coherence check" style="width:100%;height:auto">
+    <g stroke="#8fd3ff" stroke-opacity=".45" stroke-width="2" fill="none">
+      <path d="M260 220 L260 60"/><path d="M260 220 L430 120"/><path d="M260 220 L430 320"/><path d="M260 220 L260 385"/><path d="M260 220 L90 320"/><path d="M260 220 L90 120"/>
+    </g>
+    <g fill="#071a2e" stroke="#8fd3ff" stroke-width="1.5">
+      <rect x="185" y="35" width="150" height="48" rx="8"/><rect x="355" y="95" width="150" height="48" rx="8"/><rect x="355" y="296" width="150" height="48" rx="8"/><rect x="185" y="360" width="150" height="48" rx="8"/><rect x="15" y="296" width="150" height="48" rx="8"/><rect x="15" y="95" width="150" height="48" rx="8"/>
+    </g>
+    <circle cx="260" cy="220" r="78" fill="#8fd3ff"/>
+    <circle cx="260" cy="220" r="78" fill="none" stroke="#ff5c8a" stroke-width="3" stroke-dasharray="6 8"/>
+    <text x="260" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#0a2540">Engineering</text>
+    <text x="260" y="238" text-anchor="middle" font-size="21" font-weight="700" fill="#0a2540">graph</text>
+    <g font-size="16" fill="#ffffff" text-anchor="middle">
+      <text x="260" y="65">Flowsheet</text><text x="430" y="125">Simulation</text><text x="430" y="326">P&amp;ID</text><text x="260" y="390">3D layout</text><text x="90" y="326">Datasheets</text><text x="90" y="125">Coherence check</text>
+    </g>
+    <circle cx="330" cy="140" r="5" fill="#ff5c8a"/><circle cx="190" cy="140" r="5" fill="#ff5c8a"/>
+  </svg>
+</div></section>
+
+<section id="prototype" class="band deep"><div class="wrap">
+  <h2>What the prototype does today</h2>
+  <p class="lead">Screenshots of the running application, taken on 21 December 2026.</p>
+  <div class="gal">
+    <figure class="w"><div class="shot"><img src="flowsheet.webp" alt="Flowsheet of a deethanizer: feed tank, pump, heater, distillation column with condenser, reflux, reboiler and product tanks, each stream labelled with temperature, pressure and flow"></div>
+      <figcaption><b>Flowsheet, calculated live.</b> A deethanizer solved by Nodara's own solver: Peng–Robinson or NRTL thermodynamics, flash, stage-by-stage columns and Wegstein recycles, every stream labelled with its result. Each case is cross-checked against the open-source engine DWSIM.</figcaption></figure>
+    <figure><div class="shot"><img src="copilot.webp" alt="Methanol from CO2 flowsheet with the copilot panel open, showing suggested requests and a field to propose a change"></div>
+      <figcaption><b>Copilot on the graph.</b> Ask for a change or for the value that reaches a target, in Italian or English. The solver runs the proposal and nothing is applied before you approve it. Today requests are read by rules; a language model is not connected yet.</figcaption></figure>
+    <figure><div class="shot"><img src="site-3d.webp" alt="Whole-site 3D view: three wind turbines, a photovoltaic field and the process plant connected by a power line on a green landscape"></div>
+      <figcaption><b>The whole site.</b> Green hydrogen from wind and sun: the turbines and the PV field are sized from the energy simulation and linked to the electrolyser by power cables, in the same 3D scene as the plant.</figcaption></figure>
+    <figure><div class="shot"><img src="pid-crop.png" alt="P&amp;ID sheet with mixers, compressors, cooler, relief valve and control loops, with a title block"></div>
+      <figcaption><b>P&amp;ID generated from the graph.</b> Proposed control loops, relief valves, line numbers with size, service and ASME B16.5 class taken from the solved streams; large plants split over sheets with off-page connectors.</figcaption></figure>
+    <figure><div class="shot"><img src="graph.png" alt="Data graph view: a network of nodes for units, lines and calculations coloured by status"></div>
+      <figcaption><b>The engineering graph, visible.</b> Each value carries its status (assumption, validated, draft, to resolve) and links to the views that read or write it.</figcaption></figure>
+  </div>
+
+  <h2 style="margin-top:clamp(40px,6vw,72px)">Trial modes on the same plant</h2>
+  <p class="lead">The calculated plant is also a place to learn and to rehearse. Each mode reuses the same graph and solver.</p>
+  <div class="modes">
+    <div><h3>Teaching</h3><p>Predict, then check: the student guesses how a duty or a power responds, and the solver answers. Sweep one variable; see why a bigger reactor runs hotter.</p></div>
+    <div><h3>Start-up</h3><p>Order and time scale of a first start: each unit fills in process order, then settles, with hold-ups and ready times from the solved plant.</p></div>
+    <div><h3>Revamping</h3><p>Raise the throughput and see, unit by unit, the load against what is installed and which units become the bottleneck first.</p></div>
+  </div>
+  <div class="gal">
+    <figure><div class="shot"><img src="learn.webp" alt="Teaching mode: three predict-then-check questions with It rises, It falls, It does not change buttons, and a one-variable sweep"></div>
+      <figcaption><b>Teaching mode</b> on the steam power cycle.</figcaption></figure>
+    <figure><div class="shot"><img src="startup.webp" alt="Start-up mode: a table of eight units with hold-up, a filling and settling bar for each, and filled-at and ready-at times; steady state in about 1.6 hours"></div>
+      <figcaption><b>Start-up mode:</b> steady state in about 1.6 h, unit by unit.</figcaption></figure>
+    <figure class="w"><div class="shot"><img src="complex.png" alt="Renewable complex simulation: monthly wind, PV and hydro generation bars and an hourly power chart"></div>
+      <figcaption><b>Renewable hydrogen complex, hour by hour.</b> Wind, PV, hydro, battery, electrolyser and H₂ storage simulated over 8760 hours, feeding methanol or ammonia synthesis, with LCOE and LCOH; cross-checked with pvlib, windpowerlib and CoolProp.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="evidence" class="band"><div class="wrap">
+  <h2>Verified by construction, not by discipline</h2>
+  <p class="lead">Every rule in Nodara is enforced by the compiler, a test or the build. A wrong result does not ship.</p>
+  <div class="checks">
+    <div><strong>437</strong><p>domain tests: thermodynamics, unit models, solver, transients, P&amp;ID, coherence rules, piping check</p></div>
+    <div><strong>76</strong><p>end-to-end journeys in a real browser across every page and mode</p></div>
+    <div><strong>12</strong><p>worked plants that open calculated, among them ethyl acetate, deethanizer, steam cycle, green H₂, steam reforming, methanol and ammonia</p></div>
+    <div><strong>0</strong><p>pipes through equipment in the 3D plants: one piping rule set checks the flowsheet, the P&amp;ID and the 3D model</p></div>
+    <div><strong>2</strong><p>independent engines per case: Nodara's transparent solver and DWSIM, run on the same flowsheet</p></div>
+    <div><strong>1</strong><p>source of truth: no value is typed twice between flowsheet, P&amp;ID, datasheet and 3D</p></div>
+  </div>
+</div></section>
+
+<section id="connect" class="band sky"><div class="wrap">
+  <h2>Connects to the tools engineers use</h2>
+  <p class="lead">Nodara keeps the plant in one graph and calls established software and open packages for what they do best: rigorous simulation, property data, weather and exchange formats. No simulator owns the plant, and every number keeps its source.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Software or package</th><th>What Nodara uses it for</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><th>DWSIM</th><td data-l="What Nodara uses it for">Rigorous steady-state flowsheets, cross-checks of every worked plant, renewable blocks</td><td data-l="Status">Built: own runner on its programming interface</td></tr>
+      <tr><th>chemicals, thermo, CoolProp</th><td data-l="What Nodara uses it for">Component data with the source of every value; independent property checks</td><td data-l="Status">Built: Python, open licences</td></tr>
+      <tr><th>pvlib, windpowerlib</th><td data-l="What Nodara uses it for">Hourly solar and wind supply for renewable sites, 8760 hours</td><td data-l="Status">Built</td></tr>
+      <tr><th>Markdown and YAML files</th><td data-l="What Nodara uses it for">Processes, data and model cards as plain text, readable in git</td><td data-l="Status">Built: 8 plants read from files</td></tr>
+      <tr><th>Language models</th><td data-l="What Nodara uses it for">A copilot that acts only through typed tools on the graph; any provider or a local model</td><td data-l="Status">Tools built; no model connected yet</td></tr>
+      <tr><th>DEXPI 2.0.1 and open plant formats</th><td data-l="What Nodara uses it for">Exchange of P&amp;IDs and equipment, line and instrument lists with other tools</td><td data-l="Status">Next</td></tr>
+      <tr><th>IDAES and other simulators</th><td data-l="What Nodara uses it for">The same simulation set-up translated to another engine, results compared unit by unit</td><td data-l="Status">Planned</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<section id="research" class="band"><div class="wrap">
+  <h2>Research questions</h2>
+  <p class="lead">Nodara is the working testbed for a research programme on trustworthy, AI-assisted process engineering.</p>
+  <div class="qs">
+    <div class="q"><h3>Can one formal graph keep simulation, drawings and 3D coherent by construction?</h3><div><p>A typed engineering graph with provenance and append-only history, where documents are derived views and every item is checked through six facets against codified engineering knowledge (ASME B16.5 classes, materials, relief, vessel and line sizing).</p></div></div>
+    <div class="q"><h3>Can light, open unit models match commercial simulators where it matters?</h3><div><p>Transparent unit models, each documented with its equations and limits, verified against an independent engine on every case, and adaptable by the engineer instead of closed black boxes.</p></div></div>
+    <div class="q"><h3>Can an AI agent design a plant safely if every step it takes is checked?</h3><div><p>"AI proposes, the graph checks": a language model acts only through typed tools on the graph, the solver and the coherence, piping and safety rules accept or reject each change, and the reason is recorded. The tool interface and the copilot are built; connecting a language model is the next step.</p></div></div>
+    <div class="q"><h3>Can a P&amp;ID or PFD become a calculable flowsheet automatically?</h3><div><p>Reading existing drawings, and DEXPI files, into the graph, so that legacy plants enter simulation and revamp studies without being redrawn by hand.</p></div></div>
+    <div class="q"><h3>How should renewable power and chemical synthesis be designed together?</h3><div><p>Coupling hourly energy supply with process units (electrolysis, storage, methanol and ammonia loops) in one model, to size plants for variable power rather than steady state.</p></div></div>
+  </div>
+</div></section>
+
+<section id="roadmap" class="band deep"><div class="wrap two">
+  <div>
+    <h2>Where it stands, and what comes next</h2>
+    <p>Working prototype validated on reference cases in the laboratory environment: about technology readiness level 4. The goal of the programme is a validated platform on industrial cases.</p>
+    <div class="trl" aria-label="Technology readiness levels 1 to 9, current level about 4, goal 6">
+      <span>1</span><span>2</span><span>3</span><span class="on">4</span><span>5</span><span class="goal">6</span><span>7</span><span>8</span><span>9</span>
+    </div>
+    <p class="cap">Light blue: today, about TRL 4. Pink: programme goal, TRL 6.</p>
+  </div>
+  <div class="road">
+    <div class="row"><span class="lab">Engineering graph and coherence</span><div class="bar"><i style="width:80%"></i><em>Built</em></div></div>
+    <div class="row"><span class="lab">Own solver, checked on DWSIM</span><div class="bar"><i style="width:78%"></i><em>Built</em></div></div>
+    <div class="row"><span class="lab">P&amp;ID, datasheets, 3D</span><div class="bar"><i style="width:75%"></i><em>Built</em></div></div>
+    <div class="row"><span class="lab">Renewable site, 8760 h</span><div class="bar"><i style="width:70%"></i><em>Built</em></div></div>
+    <div class="row"><span class="lab">Transients and trial modes</span><div class="bar"><i style="width:45%"></i><em>Trial</em></div></div>
+    <div class="row"><span class="lab">AI copilot on the graph</span><div class="bar next"><i style="width:35%"></i><em>Built, no LLM yet</em></div></div>
+    <div class="row"><span class="lab">DEXPI and open-library exchange</span><div class="bar next"><i style="width:8%"></i><em>Next</em></div></div>
+    <div class="row"><span class="lab">P&amp;ID and PFD to graph</span><div class="bar next"><i style="width:12%"></i><em>Next</em></div></div>
+    <div class="row"><span class="lab">Industrial case validation</span><div class="bar next"><i style="width:6%"></i><em>Next</em></div></div>
+  </div>
+</div></section>
+
+<section id="team" class="band"><div class="wrap">
+  <h2>Team and contact</h2>
+  <div class="people">
+    <div class="person">
+      <div class="avatar" aria-hidden="true">MC</div>
+      <div>
+        <p class="role">Principal investigator</p>
+        <h3>Mauro Capocelli</h3>
+        <p>Italian chemical engineer and Associate Professor at the University Campus Bio-Medico of Rome. His research focuses on sustainable process engineering, including carbon capture and utilization, hydrogen production, desalination, water–energy systems and industrial decarbonization.</p>
+        <p class="links"><a href="https://www.researchgate.net/profile/Mauro-Capocelli">ResearchGate</a><a href="https://www.linkedin.com/in/mauro-capocelli-98047335/">LinkedIn</a><a href="https://icss-lab.netlify.app/#person:person-p_capocelli">ICSS Lab</a><a href="https://www.unicampus.it/en/people/prof-mauro-capocelli/">University profile</a><a href="https://www.iris.unicampus.it/cris/rp/rp00249">Publications (IRIS)</a></p>
+      </div>
+    </div>
+    <div class="person">
+      <div class="avatar" aria-hidden="true">NI</div>
+      <div>
+        <p class="role">Team</p>
+        <h3>Niccolò Izzo</h3>
+        <p class="links"></p>
+      </div>
+    </div>
+  </div>
+  <p class="note">Source code available to reviewers on request.</p>
+</div></section>
+
+<footer class="band deep"><div class="wrap"><p>Nodara · research prototype · built with Next.js, TypeScript and Three.js; process cases cross-checked with DWSIM. Research output, not engineering advice: all designs are proposals for review, not for construction, operation or safety decisions. Software and standards are named to describe connections; Nodara uses no code from other process-engineering platforms.</p></div></footer>
+</body>
+</html>
